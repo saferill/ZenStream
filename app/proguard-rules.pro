@@ -15,30 +15,11 @@
     public static int d(...);
 }
 
-## Rules for NewPipeExtractor
--keep class org.schabi.newpipe.extractor.timeago.patterns.** { *; }
--keep class org.schabi.newpipe.extractor.** { *; }
--keep class com.grack.nanojson.** { *; }
--keep class org.schabi.newpipe.extractor.services.** { *; }
--keep class * extends org.schabi.newpipe.extractor.Extractor { *; }
--keep class * implements org.schabi.newpipe.extractor.Service { *; }
 -keepattributes Exceptions, InnerClasses
-
-## Rules for Rhino and Rhino Engine (JavaScript engine used by NewPipe)
--keep class org.mozilla.javascript.* { *; }
--keep class org.mozilla.javascript.** { *; }
--keep class org.mozilla.javascript.engine.** { *; }
--keep class org.mozilla.classfile.ClassFileWriter
--dontwarn org.mozilla.javascript.JavaToJSONConverters
--dontwarn org.mozilla.javascript.tools.**
--keep class javax.script.** { *; }
--dontwarn javax.script.**
--dontwarn jdk.dynalink.**
 
 ## Rules for Gson serialization
 -keepattributes Signature
 -keepattributes *Annotation*
--keep class com.google.gson.** { *; }
 -keep class * implements com.google.gson.TypeAdapter
 -keep class * implements com.google.gson.TypeAdapterFactory
 -keep class * implements com.google.gson.JsonSerializer
@@ -48,42 +29,35 @@
 }
 
 ## Keep data models and serialization structures
--keep class com.saferill.zenstream.data.model.** { *; }
--keep class com.saferill.zenstream.data.local.** { *; }
--keep class com.saferill.zenstream.data.lyrics.** { *; }
--keep class com.saferill.zenstream.innertube.models.** { *; }
+-keep class io.github.aedev.flow.data.model.** { *; }
+-keep class io.github.aedev.flow.data.local.** { *; }
+-keep class io.github.aedev.flow.data.lyrics.** { *; }
 
 ## Gson-persisted models that live OUTSIDE the packages above (issue #996): without an
 ## explicit keep, R8 may strip the generic Signature of MusicTrack.artists, and cached
 ## history/queues then deserialize artist entries as LinkedTreeMaps that crash the music
 ## feed with a ClassCastException on first access. Any new Gson-persisted model must be
 ## added here (or live in a kept package), whatever package it renders from.
--keep class com.saferill.zenstream.data.music.model.MusicTrack { *; }
--keep class com.saferill.zenstream.data.music.model.MusicArtist { *; }
--keep class com.saferill.zenstream.data.music.model.MusicItemType { *; }
--keep class com.saferill.zenstream.data.music.Playlist { *; }
--keep class com.saferill.zenstream.data.music.DownloadedTrack { *; }
+-keep class io.github.aedev.flow.data.music.model.MusicTrack { *; }
+-keep class io.github.aedev.flow.data.music.model.MusicArtist { *; }
+-keep class io.github.aedev.flow.data.music.model.MusicItemType { *; }
+-keep class io.github.aedev.flow.data.music.Playlist { *; }
+-keep class io.github.aedev.flow.data.music.DownloadedTrack { *; }
 
 ## Shazam recognition models + kotlinx serializers
--keepclasseswithmembers class com.saferill.zenstream.data.recognition.shazam.** {
+-keepclasseswithmembers class io.github.aedev.flow.data.recognition.shazam.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keepclassmembers class com.saferill.zenstream.data.recognition.shazam.** {
+-keepclassmembers class io.github.aedev.flow.data.recognition.shazam.** {
     *** Companion;
 }
 
 ## Rules for Ktor
 -dontwarn io.ktor.**
--keep class io.ktor.** { *; }
 
-## Rules for Brotli & re2j
+## Rules for Brotli
 -dontwarn org.brotli.**
--keep class org.brotli.** { *; }
 -dontwarn org.conscrypt.**
--dontwarn com.google.re2j.**
--keep class com.google.re2j.** { *; }
--dontwarn org.jsoup.helper.Re2jRegex
--dontwarn org.jsoup.helper.Re2jRegex$Re2jMatcher
 
 ## Third-party / Platform warning suppressions
 -dontwarn okhttp3.**
@@ -91,3 +65,6 @@
 -dontwarn javax.annotation.**
 -dontwarn org.slf4j.**
 -dontwarn java.beans.**
+
+## DedupingAnalyticsCollector proxies this interface, so it must stay a real interface (#2591)
+-keep interface androidx.media3.exoplayer.analytics.AnalyticsCollector

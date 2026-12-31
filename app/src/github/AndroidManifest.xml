@@ -3,15 +3,16 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <application>
         <activity
-            android:name="com.saferill.zenstream.discord.DiscordLoginActivity"
+            android:name="io.github.aedev.flow.discord.DiscordLoginActivity"
             android:exported="false"
             android:theme="@style/Theme.Flow" />
 
         <receiver
-            android:name="com.saferill.zenstream.updater.UpdateInstallReceiver"
+            android:name="io.github.aedev.flow.updater.UpdateInstallReceiver"
             android:exported="false" />
 
         <service
