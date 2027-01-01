@@ -2,6 +2,8 @@
 
 package io.github.aedev.flow.ui.screens.onboarding
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MusicNote
@@ -57,9 +60,9 @@ private class Satellite(
 
 private val Satellites =
     listOf(
-        Satellite(MaterialShapes.Cookie6Sided, Icons.Outlined.MusicNote, 64.dp, DpOffset((-112).dp, (-96).dp)),
-        Satellite(MaterialShapes.Clover4Leaf, Icons.Outlined.SmartDisplay, 56.dp, DpOffset(116.dp, (-104).dp)),
-        Satellite(MaterialShapes.Circle, Icons.Outlined.SlowMotionVideo, 60.dp, DpOffset(118.dp, 96.dp)),
+        Satellite(MaterialShapes.Circle, Icons.Outlined.MusicNote, 56.dp, DpOffset((-112).dp, (-88).dp)),
+        Satellite(MaterialShapes.Circle, Icons.Outlined.SmartDisplay, 52.dp, DpOffset(112.dp, (-96).dp)),
+        Satellite(MaterialShapes.Circle, Icons.Outlined.SlowMotionVideo, 56.dp, DpOffset(114.dp, 92.dp)),
     )
 
 @Composable
@@ -67,32 +70,62 @@ internal fun WelcomeStep(
     hero: HeroSlot,
     contentPadding: PaddingValues,
 ) {
+    val primary = MaterialTheme.colorScheme.primary
+    val outline = MaterialTheme.colorScheme.outline
     BookendLayout(
         contentPadding = contentPadding,
         stage = {
+            // Concentric Zen ripple rings behind the hero emblem
+            Box(
+                Modifier
+                    .size(292.dp)
+                    .border(1.dp, primary.copy(alpha = 0.12f), CircleShape),
+            )
+            Box(
+                Modifier
+                    .size(254.dp)
+                    .border(1.dp, primary.copy(alpha = 0.24f), CircleShape),
+            )
             hero(HeroLarge)
             Satellites.forEachIndexed { index, satellite ->
                 FlowPopIn(index + 1, Modifier.offset(satellite.offset.x, satellite.offset.y)) {
                     Surface(
-                        shape = satellite.shape.toShape(),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, outline.copy(alpha = 0.55f)),
+                        shadowElevation = 2.dp,
                         modifier = Modifier.size(satellite.size),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(satellite.icon, contentDescription = null, modifier = Modifier.size(SatelliteIconSize))
+                            Icon(
+                                satellite.icon,
+                                contentDescription = null,
+                                tint = primary,
+                                modifier = Modifier.size(SatelliteIconSize),
+                            )
                         }
                     }
                 }
             }
         },
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(BrandSpacing), verticalAlignment = Alignment.CenterVertically) {
-            FlowLogo(Modifier.width(BrandLogoWidth))
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
+        Surface(
+            shape = CircleShape,
+            color = primary.copy(alpha = 0.12f),
+            border = BorderStroke(1.dp, primary.copy(alpha = 0.28f)),
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(BrandSpacing),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FlowLogo(Modifier.width(BrandLogoWidth))
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = primary,
+                )
+            }
         }
         Text(
             text = stringResource(R.string.onboarding_welcome_title),

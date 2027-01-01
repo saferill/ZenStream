@@ -6,17 +6,45 @@
 
 package io.github.aedev.flow.ui.components.shared
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+
+@Composable
+private fun zenChipColors() =
+    FilterChipDefaults.filterChipColors(
+        containerColor = MaterialTheme.colorScheme.surface,
+        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+        selectedLabelColor = MaterialTheme.colorScheme.primary,
+        selectedLeadingIconColor = MaterialTheme.colorScheme.primary,
+        selectedTrailingIconColor = MaterialTheme.colorScheme.primary,
+    )
+
+@Composable
+private fun zenChipBorder(selected: Boolean) =
+    BorderStroke(
+        width = 1.dp,
+        color =
+            if (selected) {
+                MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
+            } else {
+                MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+            },
+    )
 
 /**
  * The single filter chip for every surface: home feed chips, search filters, browse tabs,
@@ -41,7 +69,9 @@ fun FlowFilterChip(
                 overflow = TextOverflow.Ellipsis,
             )
         },
-        shapes = FilterChipDefaults.shapes(),
+        shape = CircleShape,
+        colors = zenChipColors(),
+        border = zenChipBorder(selected),
         modifier = modifier,
     )
 }
@@ -68,7 +98,9 @@ fun FlowDropdownFilterChip(
                 overflow = TextOverflow.Ellipsis,
             )
         },
-        shapes = FilterChipDefaults.shapes(),
+        shape = CircleShape,
+        colors = zenChipColors(),
+        border = zenChipBorder(selected),
         modifier = modifier,
         trailingIcon = {
             Icon(

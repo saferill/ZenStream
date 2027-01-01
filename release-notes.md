@@ -1,10 +1,12 @@
-# ZenStream v3.1.0
+# ZenStream v3.1.1
 
-Major upstream sync and feature release for ZenStream (based on Flow v3.1.0).
+Signature ZenStream UI/UX redesign and instant launch experience.
 
-## Highlights
-- **Immersive Artwork & Lyrics**: Five immersive player looks (Fill, Backdrop, Reflection, Fade, Ambient) with landscape layouts, 7 new lyrics animations, lyric colors, and inline lyric line in the player.
-- **YouTube Playback & Live Improvements**: Rewind live streams up to 12 hours, auto video quality, fine seek-bar scrubbing, pinch-to-resize mini player, and Invidious/Piped proxy support.
-- **Smart Downloads & Library**: Automatic channel upload downloads with auto-resume, Spotify/LibreTube/link-list playlist imports, playlist merging, and Podcasts in Music.
-- **ZenStream Optimizations**: Lighter default cache limits (150 MB media / 50 MB artwork), ZenStream branding & icons across all locales, and GitHub Releases auto-updater pointed to `saferill/ZenStream`.
-- **Stability & Size**: Smaller APK footprint plus dozens of fixes for playback stalls, captions, Shorts, playlists, and Android 8–15 crashes.
+## What's New
+- **Zen Teal & Obsidian Identity**: Replaced the default red palette with ZenStream's own calm **Zen Teal & Obsidian** theme (`#0B1117` / `#14B8A6` in dark mode, `#F6FAF9` / `#0D9488` in light mode).
+- **Custom ZenStream Logo**: New geometric **Zen Leaf + Z** vector emblem across the app header, launcher icon, splash screen, and notifications.
+- **Redesigned Core UI**:
+  - **Floating Capsule Bottom Dock** with subtle border & elevation.
+  - **Zen Pill Filter Chips** with teal-tinted active state.
+  - **Editorial Framed Video Cards** (`20dp` rounded cards with hairline borders).
+- **Instant Launch**: Removed the first-run onboarding wizard so fresh installs open directly to Home (backup restore and engine settings remain available in Settings).

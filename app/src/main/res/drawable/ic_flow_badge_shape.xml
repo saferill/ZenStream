@@ -4,7 +4,8 @@
     android:height="36dp"
     android:viewportWidth="48"
     android:viewportHeight="36">
+    <!-- Asymmetric Zen leaf-capsule badge (distinct from YouTube rectangle) -->
     <path
         android:fillColor="#14B8A6"
-        android:pathData="M10,2 L38,2 A8,8 0 0,1 46,10 L46,26 A8,8 0 0,1 38,34 L10,34 A8,8 0 0,1 2,26 L2,10 A8,8 0 0,1 10,2 Z" />
+        android:pathData="M16,2 L38,2 Q46,2 46,10 L46,20 Q46,34 32,34 L10,34 Q2,34 2,26 L2,16 Q2,2 16,2 Z" />
 </vector>

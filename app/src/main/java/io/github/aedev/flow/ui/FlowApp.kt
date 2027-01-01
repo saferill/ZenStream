@@ -176,19 +176,11 @@ fun FlowApp(
         PendingSlice.await()
         LinkedCatchUp.await()
         DeepFlowManager.initialize(context)
-        val bypass = activity?.intent?.getBooleanExtra(MainActivity.EXTRA_BENCHMARK_BYPASS_ONBOARDING, false) == true
-        // A viewer who is past onboarding never waits for the engine here; everyone else asks it (#1301).
-        needsOnboarding =
-            when {
-                bypass || preferences.onboardingDone.first() -> {
-                    false
-                }
-
-                else -> {
-                    FlowNeuroEngine.initialize(context)
-                    FlowNeuroEngine.needsOnboarding().also { preferences.setOnboardingDone(!it) }
-                }
-            }
+        // Skip first-run onboarding so ZenStream opens straight to Home on fresh install.
+        if (!preferences.onboardingDone.first()) {
+            preferences.setOnboardingDone(true)
+        }
+        needsOnboarding = false
         onStartDestinationKnown()
     }
 

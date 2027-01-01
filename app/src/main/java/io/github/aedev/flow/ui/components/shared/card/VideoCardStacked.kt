@@ -1,10 +1,13 @@
 package io.github.aedev.flow.ui.components.shared.card
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -45,12 +48,24 @@ internal fun VideoCardStacked(
     val actions = LocalVideoCardActions.current
     val dense = density == VideoCardDensity.Dense
 
+    val framed = !dense && !fullBleed
+    val cardShape = RoundedCornerShape(20.dp)
     Column(
         modifier =
             modifier
                 .fillMaxWidth()
-                .videoCardClickable(state, onClick)
-                .then(if (useInternalPadding) Modifier.padding(horizontal = density.inset) else Modifier),
+                .then(if (framed) Modifier.padding(horizontal = 12.dp, vertical = 6.dp) else Modifier)
+                .then(
+                    if (framed) {
+                        Modifier
+                            .clip(cardShape)
+                            .background(MaterialTheme.colorScheme.surface)
+                            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f), cardShape)
+                    } else {
+                        Modifier
+                    },
+                ).videoCardClickable(state, onClick)
+                .then(if (useInternalPadding && !framed) Modifier.padding(horizontal = density.inset) else Modifier),
     ) {
         VideoCardThumbnail(
             state = state,

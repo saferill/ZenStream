@@ -1,6 +1,10 @@
 package io.github.aedev.flow.ui.components.layout.navigation
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material3.Icon
@@ -9,6 +13,7 @@ import androidx.compose.material3.NavigationItemIconPosition
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarArrangement
 import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.local.NavBarLabels
 import io.github.aedev.flow.ui.theme.bottomBarBlurTint
@@ -76,28 +82,55 @@ internal fun FlowNavigationBar(
                 in overflowTabs -> slots.lastIndex
                 else -> -1
             }
-        ShortNavigationBar(
-            modifier = barModifier,
-            containerColor = containerColor,
-            arrangement = ShortNavigationBarArrangement.EqualWeight,
+        val capsuleShape = RoundedCornerShape(28.dp)
+        Box(
+            modifier =
+                modifier
+                    .navigationBarsPadding()
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
         ) {
-            FlowNavigationBarRow(
-                slots = slots,
-                open = open,
-                labels = labels,
-                scrubEnabled = scrub,
-                bouncy = bouncy,
-                onSelect = { index -> slots.getOrNull(index)?.tab?.let(onTabSelected) },
-                overflowMenu = { expanded, onDismiss ->
-                    FlowTabOverflowMenu(
-                        expanded = expanded,
-                        onDismissRequest = onDismiss,
-                        tabs = overflowTabs,
-                        selectedTab = selectedTab,
-                        onTabSelected = onTabSelected,
+            Surface(
+                shape = capsuleShape,
+                color = if (blur == null) container else Color.Transparent,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+                tonalElevation = 4.dp,
+                shadowElevation = 8.dp,
+                modifier =
+                    if (blur == null) {
+                        Modifier
+                    } else {
+                        Modifier.backdropBlur(
+                            backdrop = blur.backdrop,
+                            tint = bottomBarBlurTint(container),
+                            fallback = container,
+                            shape = capsuleShape,
+                            blurred = blur.inSight,
+                        )
+                    },
+            ) {
+                ShortNavigationBar(
+                    containerColor = Color.Transparent,
+                    arrangement = ShortNavigationBarArrangement.EqualWeight,
+                ) {
+                    FlowNavigationBarRow(
+                        slots = slots,
+                        open = open,
+                        labels = labels,
+                        scrubEnabled = scrub,
+                        bouncy = bouncy,
+                        onSelect = { index -> slots.getOrNull(index)?.tab?.let(onTabSelected) },
+                        overflowMenu = { expanded, onDismiss ->
+                            FlowTabOverflowMenu(
+                                expanded = expanded,
+                                onDismissRequest = onDismiss,
+                                tabs = overflowTabs,
+                                selectedTab = selectedTab,
+                                onTabSelected = onTabSelected,
+                            )
+                        },
                     )
-                },
-            )
+                }
+            }
         }
         return
     }

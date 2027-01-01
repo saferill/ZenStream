@@ -4,7 +4,8 @@
     android:height="36dp"
     android:viewportWidth="48"
     android:viewportHeight="36">
+    <!-- Stylized geometric Z stream glyph -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M19,10.5 L32.5,18 L19,25.5 Z" />
+        android:pathData="M14,9.5 L34,9.5 L34,13.5 L21.2,22.5 L34.5,22.5 L34.5,26.5 L13.5,26.5 L13.5,22.5 L26.3,13.5 L14,13.5 Z" />
 </vector>

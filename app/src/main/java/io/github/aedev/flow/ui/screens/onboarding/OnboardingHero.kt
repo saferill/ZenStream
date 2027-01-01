@@ -48,24 +48,24 @@ private const val BACKDROP_TURN_FAR = -30f
 
 private fun heroShape(step: OnboardingStep): RoundedPolygon =
     when (step) {
-        OnboardingStep.WELCOME -> MaterialShapes.SoftBurst
-        OnboardingStep.INTERESTS -> MaterialShapes.Clover4Leaf
-        OnboardingStep.CHANNELS -> MaterialShapes.Cookie9Sided
-        OnboardingStep.ARTISTS -> MaterialShapes.Cookie6Sided
-        OnboardingStep.ALERTS -> MaterialShapes.Sunny
-        OnboardingStep.IMPORT -> MaterialShapes.Cookie4Sided
-        OnboardingStep.READY -> MaterialShapes.Cookie12Sided
+        OnboardingStep.WELCOME -> MaterialShapes.Circle
+        OnboardingStep.INTERESTS -> MaterialShapes.Slanted
+        OnboardingStep.CHANNELS -> MaterialShapes.Oval
+        OnboardingStep.ARTISTS -> MaterialShapes.Circle
+        OnboardingStep.ALERTS -> MaterialShapes.Pill
+        OnboardingStep.IMPORT -> MaterialShapes.Circle
+        OnboardingStep.READY -> MaterialShapes.Circle
     }.normalized()
 
 private fun backdropShapes(step: OnboardingStep): Pair<RoundedPolygon, RoundedPolygon> =
     when (step) {
-        OnboardingStep.WELCOME -> MaterialShapes.Flower to MaterialShapes.Cookie6Sided
-        OnboardingStep.INTERESTS -> MaterialShapes.Clover8Leaf to MaterialShapes.Cookie4Sided
-        OnboardingStep.CHANNELS -> MaterialShapes.Cookie9Sided to MaterialShapes.Sunny
-        OnboardingStep.ARTISTS -> MaterialShapes.Cookie6Sided to MaterialShapes.Burst
-        OnboardingStep.ALERTS -> MaterialShapes.Burst to MaterialShapes.Cookie12Sided
-        OnboardingStep.IMPORT -> MaterialShapes.Cookie4Sided to MaterialShapes.Clover4Leaf
-        OnboardingStep.READY -> MaterialShapes.SoftBurst to MaterialShapes.Flower
+        OnboardingStep.WELCOME -> MaterialShapes.Circle to MaterialShapes.Oval
+        OnboardingStep.INTERESTS -> MaterialShapes.Oval to MaterialShapes.Circle
+        OnboardingStep.CHANNELS -> MaterialShapes.Circle to MaterialShapes.Oval
+        OnboardingStep.ARTISTS -> MaterialShapes.Oval to MaterialShapes.Circle
+        OnboardingStep.ALERTS -> MaterialShapes.Circle to MaterialShapes.Oval
+        OnboardingStep.IMPORT -> MaterialShapes.Oval to MaterialShapes.Circle
+        OnboardingStep.READY -> MaterialShapes.Circle to MaterialShapes.Oval
     }.let { (near, far) -> near.normalized() to far.normalized() }
 
 private val PetalMorph: Morph by lazy { Morph(MaterialShapes.Clover4Leaf.normalized(), MaterialShapes.Clover8Leaf.normalized()) }
