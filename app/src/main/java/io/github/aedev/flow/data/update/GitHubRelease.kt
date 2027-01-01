@@ -8,8 +8,8 @@ import java.time.Instant
 private val ReleaseJson = Json { ignoreUnknownKeys = true }
 private const val SHA256_PREFIX = "sha256:"
 private const val APK_SUFFIX = ".apk"
-internal const val GITHUB_APK_PREFIX = "flow"
-private val OtherFlavorApkPrefixes = listOf("flow-foss", "flow-auth")
+internal const val GITHUB_APK_PREFIX = "zenstream"
+private val OtherFlavorApkPrefixes = listOf("zenstream-foss", "zenstream-auth")
 
 @Serializable
 internal data class GitHubRelease(
@@ -93,7 +93,11 @@ internal fun selectApk(
             splits.firstOrNull { it.name.equals("$prefix-$abi$APK_SUFFIX", ignoreCase = true) }
         }
     }
-    val publishesSplits = own.any { it.name.startsWith("$prefix-", ignoreCase = true) }
+    val publishesSplits =
+        own.any { asset ->
+            asset.name.startsWith("$prefix-", ignoreCase = true) &&
+                !asset.name.startsWith("$prefix-v", ignoreCase = true)
+        }
     if (publishesSplits && own.none { it.name.equals(universal, ignoreCase = true) }) return null
     return own.firstOrNull { it.name.equals(universal, ignoreCase = true) } ?: own.firstOrNull()
 }

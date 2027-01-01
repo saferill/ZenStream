@@ -14,7 +14,7 @@ data class MediaCacheLimits(
             MediaCacheLimits(
                 videoBytes = MediaCacheSizes.mediaBytes(MediaCacheSizes.DEFAULT_MEDIA_MB),
                 musicBytes = MediaCacheSizes.mediaBytes(MediaCacheSizes.DEFAULT_MEDIA_MB),
-                artworkBytes = MediaCacheSizes.artworkBytes(MediaCacheSizes.ARTWORK_AUTOMATIC_MB),
+                artworkBytes = MediaCacheSizes.artworkBytes(MediaCacheSizes.DEFAULT_ARTWORK_MB),
             )
     }
 }
@@ -23,14 +23,15 @@ data class MediaCacheLimits(
 object MediaCacheSizes {
     const val UNLIMITED_MB = 0
     const val ARTWORK_AUTOMATIC_MB = 0
-    const val DEFAULT_MEDIA_MB = 500
+    const val DEFAULT_MEDIA_MB = 150
+    const val DEFAULT_ARTWORK_MB = 50
 
-    val MEDIA_OPTIONS_MB = listOf(100, 200, 500, 1024, 2048, 5120, UNLIMITED_MB)
+    val MEDIA_OPTIONS_MB = listOf(100, 150, 200, 500, 1024, 2048, 5120, UNLIMITED_MB)
 
     /** The range a typed-in size may take (#1660). */
     const val CUSTOM_MIN_MB = 50
     const val CUSTOM_MAX_MB = 50 * 1024
-    val ARTWORK_OPTIONS_MB = listOf(ARTWORK_AUTOMATIC_MB, 100, 200, 500, 1024)
+    val ARTWORK_OPTIONS_MB = listOf(ARTWORK_AUTOMATIC_MB, 50, 100, 200, 500, 1024)
 
     private const val BYTES_PER_MB = 1024L * 1024L
 

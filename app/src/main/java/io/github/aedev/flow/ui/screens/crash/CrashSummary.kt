@@ -4,7 +4,7 @@ import java.net.URLEncoder
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-private const val NEW_ISSUE_URL = "https://github.com/Flow-Tube/Flow/issues/new"
+private const val NEW_ISSUE_URL = "https://github.com/saferill/ZenStream/issues/new"
 private const val APP_PACKAGE = "io.github.aedev.flow"
 private const val MAX_URL_LOG_CHARS = 1_500
 private const val MAX_URL_ACTUAL_CHARS = 300
@@ -13,8 +13,8 @@ private const val CONTEXT_STEPS = 5
 private const val HEAP_STEP = " heap: heap "
 private const val MAX_URL_HOLDINGS_CHARS = 200
 private const val STEPS_HEADER = "State/Cache Updates Before Crash"
-private const val UNKNOWN_STEPS = "Not known. Flow crashed during normal use; the stack trace is under Logs."
-private const val EXPECTED = "Flow keeps running."
+private const val UNKNOWN_STEPS = "Not known. ZenStream crashed during normal use; the stack trace is under Logs."
+private const val EXPECTED = "ZenStream keeps running."
 private const val TOP_FRAMES = 6
 private const val OUTER_FRAMES = 2
 private const val CAUSE_FRAMES = 4
